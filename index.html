@@ -1,0 +1,1629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Digital concierge platform for luxury boutique hotel guests">
+    <title>Hotel Concierge Dashboard | Guest Services</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="css/style.css">
+    <script>
+        // Apply theme immediately before page renders to prevent flash
+        (function() {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        })();
+    </script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <div class="header-container">
+            <div class="header-left">
+                <div class="header-logo">
+                    <i class="fas fa-hotel header-icon"></i>
+                    <div class="header-logo-text">
+                        <h1 class="header-title">Hotel Concierge</h1>
+                        <span class="header-subtitle">Dashboard</span>
+                    </div>
+                </div>
+            </div>
+            <div class="header-center">
+                <!-- Navigation removed -->
+            </div>
+            <div class="header-right">
+                <button class="header-notification-btn" aria-label="Notifications">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </button>
+                <button class="header-help-btn" aria-label="Help">
+                    <i class="fas fa-question-circle"></i>
+                </button>
+                <button class="theme-toggle" aria-label="Toggle dark mode" id="themeToggle">
+                    <i class="fas fa-moon theme-icon"></i>
+                </button>
+                <div class="header-profile">
+                    <div class="profile-avatar">A</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="app-container">
+        <!-- Dashboard Page (Home) -->
+        <div id="page-dashboard" class="page active">
+            <!-- Welcome Section -->
+            <section class="welcome-section">
+                <div class="welcome-background-pattern"></div>
+                <div class="welcome-content">
+                    <div class="welcome-left">
+                        <div class="hotel-icon-wrapper">
+                            <div class="icon-glow"></div>
+                            <i class="fas fa-hotel hotel-icon"></i>
+                        </div>
+                        <div class="welcome-text">
+                            <div class="hotel-badge">
+                                <i class="fas fa-star"></i>
+                                <span>5 Star Luxury</span>
+                            </div>
+                            <h2 class="hotel-name">Grand Vista Hotel</h2>
+                            <p class="room-number">
+                                <i class="fas fa-door-open"></i> 
+                                <span>Room 305</span>
+                                <span class="room-status">
+                                    <i class="fas fa-circle"></i> Active
+                                </span>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="welcome-right">
+                        <h1 class="welcome-title">Welcome back, <span class="highlight-name">Alex</span></h1>
+                        <p class="welcome-question">How can we make your stay better today?</p>
+                        <div class="welcome-stats">
+                            <div class="stat-item">
+                                <i class="fas fa-calendar-check"></i>
+                                <div>
+                                    <span class="stat-value">3</span>
+                                    <span class="stat-label">Days Stay</span>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-clock"></i>
+                                <div>
+                                    <span class="stat-value">14:30</span>
+                                    <span class="stat-label">Check-out</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quick Services Section -->
+            <section class="quick-services-section">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-heading">Quick Services</h2>
+                        <p class="section-subtitle">Access our premium services with one tap</p>
+                    </div>
+                    <div class="section-badge">
+                        <i class="fas fa-bolt"></i>
+                        <span>Fast Access</span>
+                    </div>
+                </div>
+                <div class="services-grid">
+                    <article class="service-card card-room-service" data-page="room-service">
+                        <div class="card-image-overlay">
+                            <div class="card-bg-pattern"></div>
+                            <div class="card-icon-wrapper">
+                                <i class="fas fa-utensils card-icon-large"></i>
+                            </div>
+                            <div class="card-overlay-gradient"></div>
+                        </div>
+                        <div class="card-content">
+                            <h3 class="card-title">Room Service</h3>
+                            <p class="card-subtitle">Order food & drinks</p>
+                            <div class="card-arrow">
+                                <i class="fas fa-arrow-right"></i>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="service-card card-facilities" data-page="facilities">
+                        <div class="card-image-overlay">
+                            <div class="card-bg-pattern"></div>
+                            <div class="card-icon-wrapper">
+                                <i class="fas fa-building card-icon-large"></i>
+                            </div>
+                            <div class="card-overlay-gradient"></div>
+                        </div>
+                        <div class="card-content">
+                            <h3 class="card-title">Facilities</h3>
+                            <p class="card-subtitle">Spa, Pool, Gym & more</p>
+                            <div class="card-arrow">
+                                <i class="fas fa-arrow-right"></i>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="service-card card-promotions" data-page="promotions">
+                        <div class="card-image-overlay">
+                            <div class="card-bg-pattern"></div>
+                            <div class="card-icon-wrapper">
+                                <i class="fas fa-tag card-icon-large"></i>
+                            </div>
+                            <div class="card-overlay-gradient"></div>
+                        </div>
+                        <div class="card-content">
+                            <h3 class="card-title">Promotions</h3>
+                            <p class="card-subtitle">Exclusive offers</p>
+                            <div class="card-arrow">
+                                <i class="fas fa-arrow-right"></i>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="service-card card-tours" data-page="tours">
+                        <div class="card-image-overlay">
+                            <div class="card-bg-pattern"></div>
+                            <div class="card-icon-wrapper">
+                                <i class="fas fa-map-marker-alt card-icon-large"></i>
+                            </div>
+                            <div class="card-overlay-gradient"></div>
+                        </div>
+                        <div class="card-content">
+                            <h3 class="card-title">Tours</h3>
+                            <p class="card-subtitle">Local attractions</p>
+                            <div class="card-arrow">
+                                <i class="fas fa-arrow-right"></i>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Need Assistance Section -->
+            <section class="assistance-section">
+                <h2 class="section-heading">Need Assistance?</h2>
+                <div class="assistance-grid">
+                    <article class="assistance-card" data-page="feedback">
+                        <i class="fas fa-comment-dots assistance-icon"></i>
+                        <p class="assistance-label">Feedback</p>
+                    </article>
+                    <article class="assistance-card" data-page="emergency">
+                        <i class="fas fa-exclamation-triangle assistance-icon"></i>
+                        <p class="assistance-label">Emergency</p>
+                    </article>
+                    <article class="assistance-card chat-trigger" id="chatTriggerCard">
+                        <i class="fas fa-comments assistance-icon"></i>
+                        <p class="assistance-label">Live Chat</p>
+                    </article>
+                </div>
+            </section>
+        </div>
+
+        <!-- User Dashboard Page -->
+        <div id="page-user-dashboard" class="page">
+            <div class="page-header">
+                <button class="back-button" data-back="dashboard" aria-label="Go back">
+                    <i class="fas fa-arrow-left"></i> Back
+                </button>
+                <h1 class="page-title">My Dashboard</h1>
+            </div>
+            <div class="dashboard-page-container">
+                <aside class="dashboard-sidebar">
+                    <div class="dashboard-sidebar-header">
+                        <h2 class="dashboard-sidebar-title">My Dashboard</h2>
+                        <p class="dashboard-sidebar-subtitle">Your orders, bookings, and promotions</p>
+                    </div>
+                    <nav class="dashboard-sidebar-nav">
+                        <button class="dashboard-sidebar-item active" data-tab="orders">
+                            <div class="sidebar-item-icon">
+                                <i class="fas fa-shopping-cart"></i>
+                            </div>
+                            <div class="sidebar-item-content">
+                                <span class="sidebar-item-label">Orders</span>
+                                <span class="sidebar-item-badge" id="ordersBadge">0</span>
+                            </div>
+                        </button>
+                        <button class="dashboard-sidebar-item" data-tab="bookings">
+                            <div class="sidebar-item-icon">
+                                <i class="fas fa-calendar-check"></i>
+                            </div>
+                            <div class="sidebar-item-content">
+                                <span class="sidebar-item-label">Bookings</span>
+                                <span class="sidebar-item-badge" id="bookingsBadge">0</span>
+                            </div>
+                        </button>
+                        <button class="dashboard-sidebar-item" data-tab="promotions">
+                            <div class="sidebar-item-icon">
+                                <i class="fas fa-tag"></i>
+                            </div>
+                            <div class="sidebar-item-content">
+                                <span class="sidebar-item-label">Promotions</span>
+                                <span class="sidebar-item-badge" id="promotionsBadge">0</span>
+                            </div>
+                        </button>
+                        <button class="dashboard-sidebar-item" data-tab="tours">
+                            <div class="sidebar-item-icon">
+                                <i class="fas fa-map-marked-alt"></i>
+                            </div>
+                            <div class="sidebar-item-content">
+                                <span class="sidebar-item-label">Tours</span>
+                                <span class="sidebar-item-badge" id="toursBadge">0</span>
+                            </div>
+                        </button>
+                        <button class="dashboard-sidebar-item" data-tab="feedback">
+                            <div class="sidebar-item-icon">
+                                <i class="fas fa-comment-dots"></i>
+                            </div>
+                            <div class="sidebar-item-content">
+                                <span class="sidebar-item-label">Feedback</span>
+                                <span class="sidebar-item-badge" id="feedbackBadge">0</span>
+                            </div>
+                        </button>
+                        <button class="dashboard-sidebar-item" data-tab="emergency">
+                            <div class="sidebar-item-icon">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="sidebar-item-content">
+                                <span class="sidebar-item-label">Emergency</span>
+                                <span class="sidebar-item-badge" id="emergencyBadge">0</span>
+                            </div>
+                        </button>
+                    </nav>
+                </aside>
+                <main class="dashboard-main-content">
+                    <div class="dashboard-tab-panel active" id="ordersPanel">
+                        <div class="dashboard-empty" id="ordersEmpty">
+                            <i class="fas fa-shopping-cart"></i>
+                            <p>No orders yet</p>
+                            <button class="btn btn-primary" onclick="showPage('room-service')">
+                                <i class="fas fa-utensils"></i> Order Now
+                            </button>
+                        </div>
+                        <div class="dashboard-items" id="ordersList"></div>
+                    </div>
+                    <div class="dashboard-tab-panel" id="bookingsPanel" hidden>
+                        <div class="dashboard-empty" id="bookingsEmpty">
+                            <i class="fas fa-calendar-check"></i>
+                            <p>No bookings yet</p>
+                            <button class="btn btn-primary" onclick="showPage('facilities')">
+                                <i class="fas fa-building"></i> Book Facility
+                            </button>
+                        </div>
+                        <div class="dashboard-items" id="bookingsList"></div>
+                    </div>
+                    <div class="dashboard-tab-panel" id="promotionsPanel" hidden>
+                        <div class="dashboard-empty" id="promotionsEmpty">
+                            <i class="fas fa-tag"></i>
+                            <p>No promotions claimed yet</p>
+                            <button class="btn btn-primary" onclick="showPage('promotions')">
+                                <i class="fas fa-gift"></i> View Promotions
+                            </button>
+                        </div>
+                        <div class="dashboard-items" id="promotionsList"></div>
+                    </div>
+                    <div class="dashboard-tab-panel" id="toursPanel" hidden>
+                        <div class="dashboard-empty" id="toursEmpty">
+                            <i class="fas fa-map-marked-alt"></i>
+                            <p>No tour inquiries yet</p>
+                            <button class="btn btn-primary" onclick="showPage('tours')">
+                                <i class="fas fa-route"></i> Browse Tours
+                            </button>
+                        </div>
+                        <div class="dashboard-items" id="toursList"></div>
+                    </div>
+                    <div class="dashboard-tab-panel" id="feedbackPanel" hidden>
+                        <div class="dashboard-empty" id="feedbackEmpty">
+                            <i class="fas fa-comment-dots"></i>
+                            <p>No feedback submitted yet</p>
+                            <button class="btn btn-primary" onclick="showPage('feedback')">
+                                <i class="fas fa-edit"></i> Submit Feedback
+                            </button>
+                        </div>
+                        <div class="dashboard-items" id="feedbackList"></div>
+                    </div>
+                    <div class="dashboard-tab-panel" id="emergencyPanel" hidden>
+                        <div class="dashboard-empty" id="emergencyEmpty">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <p>No emergency requests yet</p>
+                            <button class="btn btn-primary" onclick="showPage('emergency')">
+                                <i class="fas fa-phone"></i> Emergency Help
+                            </button>
+                        </div>
+                        <div class="dashboard-items" id="emergencyList"></div>
+                    </div>
+                </main>
+            </div>
+        </div>
+
+        <!-- Room Service Page -->
+        <div id="page-room-service" class="page">
+            <div class="page-header">
+                <button class="back-button" data-back="dashboard" aria-label="Go back">
+                    <i class="fas fa-arrow-left"></i> Back
+                </button>
+                <div class="page-header-content">
+                    <h1 class="page-title">Room Service</h1>
+                    <p class="page-subtitle">Room 305</p>
+                </div>
+                <div class="cart-icon-wrapper">
+                    <button class="cart-button" id="cartButton" aria-label="View cart">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-badge" id="cartBadge">0</span>
+                    </button>
+                </div>
+            </div>
+            <div class="page-content">
+                <div class="room-service-controls">
+                    <div class="room-service-tabs">
+                        <button class="room-service-tab active" data-category="food" aria-label="Food">
+                            <i class="fas fa-utensils"></i>
+                            <span>Food</span>
+                        </button>
+                        <button class="room-service-tab" data-category="drinks" aria-label="Drinks">
+                            <i class="fas fa-glass-water"></i>
+                            <span>Drinks</span>
+                        </button>
+                        <button class="room-service-tab" data-category="housekeeping" aria-label="Housekeeping">
+                            <i class="fas fa-broom"></i>
+                            <span>Housekeeping</span>
+                        </button>
+                    </div>
+                    <div class="view-toggle">
+                        <button class="view-btn active" data-view="grid" aria-label="Grid view" id="gridViewBtn">
+                            <i class="fas fa-th"></i>
+                        </button>
+                        <button class="view-btn" data-view="list" aria-label="List view" id="listViewBtn">
+                            <i class="fas fa-list"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="menu-items-container" id="menuItemsContainer" data-view="grid">
+                    <!-- Items will be dynamically loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Item Detail Modal -->
+        <div class="modal-overlay" id="itemDetailModal" role="dialog" aria-labelledby="itemModalTitle" aria-modal="true" hidden>
+            <div class="modal-content item-detail-modal">
+                <button class="modal-close" aria-label="Close modal" id="itemModalClose">
+                    <i class="fas fa-times"></i>
+                </button>
+                <div class="item-detail-image" id="itemDetailImage"></div>
+                <div class="item-detail-content">
+                    <h2 id="itemModalTitle" class="item-detail-title"></h2>
+                    <p class="item-detail-description" id="itemDetailDescription"></p>
+                    <div class="item-detail-price" id="itemDetailPrice"></div>
+                    <div class="item-detail-actions">
+                        <div class="quantity-selector">
+                            <button class="qty-btn" id="decreaseQty" aria-label="Decrease quantity">-</button>
+                            <span class="qty-value" id="qtyValue">1</span>
+                            <button class="qty-btn" id="increaseQty" aria-label="Increase quantity">+</button>
+                        </div>
+                        <button class="btn btn-primary add-to-cart-btn" id="addToCartBtn">
+                            <i class="fas fa-plus"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Shopping Cart Sidebar -->
+        <div class="cart-sidebar-overlay" id="cartSidebarOverlay" role="dialog" aria-labelledby="cartModalTitle" aria-modal="true" hidden></div>
+        <aside class="cart-sidebar" id="cartSidebar" role="complementary" aria-labelledby="cartModalTitle" hidden>
+            <div class="cart-sidebar-content">
+                <div class="cart-header">
+                    <h2 id="cartModalTitle" class="cart-title">Your Cart</h2>
+                    <button class="cart-close-btn" aria-label="Close cart" id="cartModalClose">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="cart-items" id="cartItems">
+                    <div class="empty-cart" id="emptyCart">
+                        <i class="fas fa-shopping-cart"></i>
+                        <p>Your cart is empty</p>
+                    </div>
+                </div>
+                <div class="cart-footer" id="cartFooter" hidden>
+                    <div class="cart-total">
+                        <span class="total-label">Total:</span>
+                        <span class="total-amount" id="cartTotal">$0</span>
+                    </div>
+                    <button class="btn btn-primary place-order-btn" id="placeOrderBtn">
+                        <i class="fas fa-check"></i> Place Order
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Order Confirmation Page -->
+        <div id="page-order-confirmation" class="page" hidden>
+            <div class="confirmation-container">
+                <div class="confirmation-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h1 class="confirmation-title">Order Confirmed!</h1>
+                <p class="confirmation-message">Your order has been received and will be prepared shortly.</p>
+                <div class="confirmation-details" id="confirmationDetails"></div>
+                <div class="confirmation-actions">
+                    <button class="btn btn-primary" data-back="dashboard" onclick="showPage('dashboard')">
+                        <i class="fas fa-home"></i> Back to Home
+                    </button>
+                    <button class="btn btn-secondary" data-back="room-service" onclick="showPage('room-service')">
+                        <i class="fas fa-utensils"></i> Order More
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Facilities Page -->
+        <div id="page-facilities" class="page">
+            <div class="page-header">
+                <button class="back-button" data-back="dashboard" aria-label="Go back">
+                    <i class="fas fa-arrow-left"></i> Back
+                </button>
+                <div class="page-header-content">
+                    <h1 class="page-title">Hotel Facilities</h1>
+                    <p class="page-subtitle">Explore our amenities</p>
+                </div>
+            </div>
+            <div class="page-content">
+                <div class="facilities-accordion-container">
+                    <!-- Restaurant Accordion -->
+                    <article class="facility-accordion-item" data-facility="restaurant">
+                        <button class="facility-accordion-header" aria-expanded="true" aria-controls="restaurant-content">
+                            <div class="facility-image-wrapper">
+                                <div class="facility-bg-image" style="background-image: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200&h=600&fit=crop&q=90')"></div>
+                                <div class="facility-overlay"></div>
+                                <div class="facility-icon-wrapper">
+                                    <i class="fas fa-utensils facility-icon"></i>
+                                </div>
+                                <div class="facility-title-overlay">
+                                    <h2 class="facility-title">Restaurant</h2>
+                                </div>
+                            </div>
+                            <div class="facility-arrow">
+                                <i class="fas fa-chevron-up"></i>
+                            </div>
+                        </button>
+                        <div id="restaurant-content" class="facility-accordion-content">
+                            <div class="facility-details">
+                                <p class="facility-description">Fine dining experience with international and local cuisine. Our chef prepares fresh meals daily using locally sourced ingredients.</p>
+                                
+                                <div class="facility-info-section">
+                                    <div class="info-item">
+                                        <i class="fas fa-clock"></i>
+                                        <div class="info-content">
+                                            <h4>Operating Hours</h4>
+                                            <ul class="hours-list">
+                                                <li><span>Breakfast:</span> 6:30 AM - 10:30 AM</li>
+                                                <li><span>Lunch:</span> 12:00 PM - 3:00 PM</li>
+                                                <li><span>Dinner:</span> 6:00 PM - 11:00 PM</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="info-item">
+                                        <i class="fas fa-star"></i>
+                                        <div class="info-content">
+                                            <h4>Amenities</h4>
+                                            <div class="amenities-tags">
+                                                <span class="amenity-tag">À la carte menu</span>
+                                                <span class="amenity-tag">Buffet breakfast</span>
+                                                <span class="amenity-tag">Wine selection</span>
+                                                <span class="amenity-tag">Outdoor seating</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="facility-actions">
+                                    <button class="btn btn-primary facility-book-btn" data-facility="restaurant">
+                                        <i class="fas fa-calendar-check"></i> Book Now
+                                    </button>
+                                    <button class="btn btn-secondary facility-menu-btn" data-facility="restaurant">
+                                        <i class="fas fa-utensils"></i> View Menu
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Spa & Wellness Accordion -->
+                    <article class="facility-accordion-item" data-facility="spa">
+                        <button class="facility-accordion-header" aria-expanded="false" aria-controls="spa-content">
+                            <div class="facility-image-wrapper">
+                                <div class="facility-bg-image" style="background-image: url('https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=1200&h=600&fit=crop&q=90')"></div>
+                                <div class="facility-overlay"></div>
+                                <div class="facility-icon-wrapper">
+                                    <i class="fas fa-spa facility-icon"></i>
+                                </div>
+                                <div class="facility-title-overlay">
+                                    <h2 class="facility-title">Spa & Wellness</h2>
+                                </div>
+                            </div>
+                            <div class="facility-arrow">
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                        </button>
+                        <div id="spa-content" class="facility-accordion-content" hidden>
+                            <div class="facility-details">
+                                <p class="facility-description">Indulge in our luxurious spa treatments designed to rejuvenate your mind, body, and soul. Experience world-class wellness services in a serene environment.</p>
+                                
+                                <div class="facility-info-section">
+                                    <div class="info-item">
+                                        <i class="fas fa-clock"></i>
+                                        <div class="info-content">
+                                            <h4>Operating Hours</h4>
+                                            <ul class="hours-list">
+                                                <li><span>Daily:</span> 9:00 AM - 9:00 PM</li>
+                                                <li><span>Weekend:</span> 8:00 AM - 10:00 PM</li>
+                                                <li><span>Last Appointment:</span> 8:00 PM</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="info-item">
+                                        <i class="fas fa-star"></i>
+                                        <div class="info-content">
+                                            <h4>Amenities</h4>
+                                            <div class="amenities-tags">
+                                                <span class="amenity-tag">Steam room</span>
+                                                <span class="amenity-tag">Sauna</span>
+                                                <span class="amenity-tag">Jacuzzi</span>
+                                                <span class="amenity-tag">Relaxation lounge</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="facility-services-grid">
+                                    <div class="service-item">
+                                        <div class="service-image" style="background-image: url('https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=400&h=300&fit=crop&q=90')"></div>
+                                        <h4>Swedish Massage</h4>
+                                        <p class="service-duration"><i class="fas fa-clock"></i> 60 minutes</p>
+                                        <p class="service-price">$120</p>
+                                        <button class="btn btn-small service-book-btn" data-service="Swedish Massage">Book</button>
+                                    </div>
+                                    <div class="service-item">
+                                        <div class="service-image" style="background-image: url('https://images.unsplash.com/photo-1600334129128-685c5582fd35?w=400&h=300&fit=crop&q=90')"></div>
+                                        <h4>Deep Tissue Massage</h4>
+                                        <p class="service-duration"><i class="fas fa-clock"></i> 90 minutes</p>
+                                        <p class="service-price">$150</p>
+                                        <button class="btn btn-small service-book-btn" data-service="Deep Tissue Massage">Book</button>
+                                    </div>
+                                    <div class="service-item">
+                                        <div class="service-image" style="background-image: url('https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=400&h=300&fit=crop&q=90')"></div>
+                                        <h4>Facial Treatment</h4>
+                                        <p class="service-duration"><i class="fas fa-clock"></i> 75 minutes</p>
+                                        <p class="service-price">$95</p>
+                                        <button class="btn btn-small service-book-btn" data-service="Facial Treatment">Book</button>
+                                    </div>
+                                    <div class="service-item">
+                                        <div class="service-image" style="background-image: url('https://images.unsplash.com/photo-1600334129128-685c5582fd35?w=400&h=300&fit=crop&q=90')"></div>
+                                        <h4>Couples Massage</h4>
+                                        <p class="service-duration"><i class="fas fa-clock"></i> 90 minutes</p>
+                                        <p class="service-price">$250</p>
+                                        <button class="btn btn-small service-book-btn" data-service="Couples Massage">Book</button>
+                                    </div>
+                                </div>
+                                
+                                <div class="facility-actions">
+                                    <button class="btn btn-primary facility-book-btn" data-facility="spa">
+                                        <i class="fas fa-calendar-check"></i> Book Appointment
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Swimming Pool Accordion -->
+                    <article class="facility-accordion-item" data-facility="pool">
+                        <button class="facility-accordion-header" aria-expanded="false" aria-controls="pool-content">
+                            <div class="facility-image-wrapper">
+                                <div class="facility-bg-image" style="background-image: url('https://images.unsplash.com/photo-1556910096-6f5e72db6803?w=1200&h=600&fit=crop&q=90')"></div>
+                                <div class="facility-overlay"></div>
+                                <div class="facility-icon-wrapper">
+                                    <i class="fas fa-swimming-pool facility-icon"></i>
+                                </div>
+                                <div class="facility-title-overlay">
+                                    <h2 class="facility-title">Swimming Pool</h2>
+                                </div>
+                            </div>
+                            <div class="facility-arrow">
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                        </button>
+                        <div id="pool-content" class="facility-accordion-content" hidden>
+                            <div class="facility-details">
+                                <p class="facility-description">Relax and unwind at our stunning infinity pool with panoramic views. Enjoy poolside service and comfortable lounging areas.</p>
+                                
+                                <div class="facility-info-section">
+                                    <div class="info-item">
+                                        <i class="fas fa-clock"></i>
+                                        <div class="info-content">
+                                            <h4>Operating Hours</h4>
+                                            <ul class="hours-list">
+                                                <li><span>Daily:</span> 6:00 AM - 10:00 PM</li>
+                                                <li><span>Poolside Bar:</span> 12:00 PM - 8:00 PM</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="info-item">
+                                        <i class="fas fa-star"></i>
+                                        <div class="info-content">
+                                            <h4>Features</h4>
+                                            <div class="amenities-tags">
+                                                <span class="amenity-tag">Infinity pool</span>
+                                                <span class="amenity-tag">Poolside bar</span>
+                                                <span class="amenity-tag">Sun loungers</span>
+                                                <span class="amenity-tag">Towels provided</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="facility-actions">
+                                    <button class="btn btn-primary facility-book-btn" data-facility="pool">
+                                        <i class="fas fa-calendar-check"></i> Reserve Pool Access
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Fitness Center Accordion -->
+                    <article class="facility-accordion-item" data-facility="fitness">
+                        <button class="facility-accordion-header" aria-expanded="false" aria-controls="fitness-content">
+                            <div class="facility-image-wrapper">
+                                <div class="facility-bg-image" style="background-image: url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1200&h=600&fit=crop&q=90')"></div>
+                                <div class="facility-overlay"></div>
+                                <div class="facility-icon-wrapper">
+                                    <i class="fas fa-dumbbell facility-icon"></i>
+                                </div>
+                                <div class="facility-title-overlay">
+                                    <h2 class="facility-title">Fitness Center</h2>
+                                </div>
+                            </div>
+                            <div class="facility-arrow">
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                        </button>
+                        <div id="fitness-content" class="facility-accordion-content" hidden>
+                            <div class="facility-details">
+                                <p class="facility-description">State-of-the-art fitness center with modern equipment. Stay fit during your stay with 24/7 access and professional trainer services.</p>
+                                
+                                <div class="facility-info-section">
+                                    <div class="info-item">
+                                        <i class="fas fa-clock"></i>
+                                        <div class="info-content">
+                                            <h4>Operating Hours</h4>
+                                            <ul class="hours-list">
+                                                <li><span>24/7 Access</span> for hotel guests</li>
+                                                <li><span>Yoga Classes:</span> 7:00 AM & 6:00 PM</li>
+                                                <li><span>Personal Trainer:</span> By appointment</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="info-item">
+                                        <i class="fas fa-dumbbell"></i>
+                                        <div class="info-content">
+                                            <h4>Equipment</h4>
+                                            <div class="amenities-tags">
+                                                <span class="amenity-tag">Cardio machines</span>
+                                                <span class="amenity-tag">Weight training</span>
+                                                <span class="amenity-tag">Yoga studio</span>
+                                                <span class="amenity-tag">Personal trainer</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="facility-actions">
+                                    <button class="btn btn-primary facility-book-btn" data-facility="fitness">
+                                        <i class="fas fa-calendar-check"></i> Book Trainer Session
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Business Center Accordion -->
+                    <article class="facility-accordion-item" data-facility="business">
+                        <button class="facility-accordion-header" aria-expanded="false" aria-controls="business-content">
+                            <div class="facility-image-wrapper">
+                                <div class="facility-bg-image" style="background-image: url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200&h=600&fit=crop&q=90')"></div>
+                                <div class="facility-overlay"></div>
+                                <div class="facility-icon-wrapper">
+                                    <i class="fas fa-briefcase facility-icon"></i>
+                                </div>
+                                <div class="facility-title-overlay">
+                                    <h2 class="facility-title">Business Center</h2>
+                                </div>
+                            </div>
+                            <div class="facility-arrow">
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                        </button>
+                        <div id="business-content" class="facility-accordion-content" hidden>
+                            <div class="facility-details">
+                                <p class="facility-description">Fully equipped business center with high-speed internet, printing, scanning, and meeting facilities. Perfect for business travelers.</p>
+                                
+                                <div class="facility-info-section">
+                                    <div class="info-item">
+                                        <i class="fas fa-clock"></i>
+                                        <div class="info-content">
+                                            <h4>Operating Hours</h4>
+                                            <ul class="hours-list">
+                                                <li><span>Daily:</span> 6:00 AM - 11:00 PM</li>
+                                                <li><span>24/7 Access:</span> For printing & internet</li>
+                                                <li><span>Staff Assistance:</span> 8:00 AM - 8:00 PM</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="info-item">
+                                        <i class="fas fa-star"></i>
+                                        <div class="info-content">
+                                            <h4>Amenities</h4>
+                                            <div class="amenities-tags">
+                                                <span class="amenity-tag">High-speed WiFi</span>
+                                                <span class="amenity-tag">Printing & Scanning</span>
+                                                <span class="amenity-tag">Meeting rooms</span>
+                                                <span class="amenity-tag">Fax services</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="facility-actions">
+                                    <button class="btn btn-primary facility-book-btn" data-facility="business">
+                                        <i class="fas fa-calendar-check"></i> Reserve Meeting Room
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Conference Room Accordion -->
+                    <article class="facility-accordion-item" data-facility="conference">
+                        <button class="facility-accordion-header" aria-expanded="false" aria-controls="conference-content">
+                            <div class="facility-image-wrapper">
+                                <div class="facility-bg-image" style="background-image: url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200&h=600&fit=crop&q=90')"></div>
+                                <div class="facility-overlay"></div>
+                                <div class="facility-icon-wrapper">
+                                    <i class="fas fa-users facility-icon"></i>
+                                </div>
+                                <div class="facility-title-overlay">
+                                    <h2 class="facility-title">Conference Room</h2>
+                                </div>
+                            </div>
+                            <div class="facility-arrow">
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                        </button>
+                        <div id="conference-content" class="facility-accordion-content" hidden>
+                            <div class="facility-details">
+                                <p class="facility-description">Professional conference facilities with state-of-the-art AV equipment, catering services, and flexible seating arrangements for up to 100 guests.</p>
+                                
+                                <div class="facility-info-section">
+                                    <div class="info-item">
+                                        <i class="fas fa-users"></i>
+                                        <div class="info-content">
+                                            <h4>Capacity</h4>
+                                            <ul class="hours-list">
+                                                <li><span>Small Room:</span> Up to 20 guests</li>
+                                                <li><span>Medium Room:</span> Up to 50 guests</li>
+                                                <li><span>Grand Hall:</span> Up to 100 guests</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="info-item">
+                                        <i class="fas fa-star"></i>
+                                        <div class="info-content">
+                                            <h4>Features</h4>
+                                            <div class="amenities-tags">
+                                                <span class="amenity-tag">AV Equipment</span>
+                                                <span class="amenity-tag">Catering</span>
+                                                <span class="amenity-tag">WiFi</span>
+                                                <span class="amenity-tag">Projector</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="facility-actions">
+                                    <button class="btn btn-primary facility-book-btn" data-facility="conference">
+                                        <i class="fas fa-calendar-check"></i> Book Conference Room
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Laundry Service Accordion -->
+                    <article class="facility-accordion-item" data-facility="laundry">
+                        <button class="facility-accordion-header" aria-expanded="false" aria-controls="laundry-content">
+                            <div class="facility-image-wrapper">
+                                <div class="facility-bg-image" style="background-image: url('https://images.unsplash.com/photo-1582735689369-68b95eaaea23?w=1200&h=600&fit=crop&q=90')"></div>
+                                <div class="facility-overlay"></div>
+                                <div class="facility-icon-wrapper">
+                                    <i class="fas fa-tshirt facility-icon"></i>
+                                </div>
+                                <div class="facility-title-overlay">
+                                    <h2 class="facility-title">Laundry Service</h2>
+                                </div>
+                            </div>
+                            <div class="facility-arrow">
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                        </button>
+                        <div id="laundry-content" class="facility-accordion-content" hidden>
+                            <div class="facility-details">
+                                <p class="facility-description">Professional laundry and dry-cleaning services. Same-day service available. We handle your garments with care and attention to detail.</p>
+                                
+                                <div class="facility-info-section">
+                                    <div class="info-item">
+                                        <i class="fas fa-clock"></i>
+                                        <div class="info-content">
+                                            <h4>Operating Hours</h4>
+                                            <ul class="hours-list">
+                                                <li><span>Pickup:</span> 7:00 AM - 9:00 PM</li>
+                                                <li><span>Delivery:</span> 8:00 AM - 10:00 PM</li>
+                                                <li><span>Express Service:</span> Available until 2:00 PM</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="info-item">
+                                        <i class="fas fa-star"></i>
+                                        <div class="info-content">
+                                            <h4>Amenities</h4>
+                                            <div class="amenities-tags">
+                                                <span class="amenity-tag">Wash & Fold</span>
+                                                <span class="amenity-tag">Dry Cleaning</span>
+                                                <span class="amenity-tag">Pressing</span>
+                                                <span class="amenity-tag">Shoe Shine</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="facility-info-section" style="margin-top: var(--spacing-md);">
+                                    <div class="info-item">
+                                        <i class="fas fa-truck"></i>
+                                        <div class="info-content">
+                                            <h4>Service Options</h4>
+                                            <ul class="hours-list">
+                                                <li><span>Standard:</span> 24-48 hours</li>
+                                                <li><span>Express:</span> Same day (by 6 PM)</li>
+                                                <li><span>Rush:</span> 4 hours (extra charge)</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="facility-actions">
+                                    <button class="btn btn-primary facility-book-btn" data-facility="laundry">
+                                        <i class="fas fa-calendar-check"></i> Request Laundry Service
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </div>
+
+        <!-- Facility Booking Modal -->
+        <div class="modal-overlay" id="facilityBookingModal" role="dialog" aria-labelledby="bookingModalTitle" aria-modal="true" hidden>
+            <div class="modal-content booking-modal">
+                <button class="modal-close" aria-label="Close modal" id="bookingModalClose">
+                    <i class="fas fa-times"></i>
+                </button>
+                <div class="booking-header">
+                    <div class="booking-icon-wrapper">
+                        <i class="fas fa-calendar-check" id="bookingIcon"></i>
+                    </div>
+                    <h2 id="bookingModalTitle" class="booking-title">Book Facility</h2>
+                    <p class="booking-subtitle" id="bookingSubtitle">Reserve your preferred time slot</p>
+                </div>
+                <form class="booking-form" id="facilityBookingForm" aria-label="Facility booking form">
+                    <input type="hidden" id="bookingFacility" name="facility">
+                    <div class="form-group">
+                        <label for="bookingService" class="form-label">Service (Optional)</label>
+                        <input type="text" id="bookingService" name="service" class="form-input" placeholder="Select a service">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="bookingDate" class="form-label">Date</label>
+                            <input type="date" id="bookingDate" name="date" class="form-input" required aria-required="true">
+                        </div>
+                        <div class="form-group">
+                            <label for="bookingTime" class="form-label">Time</label>
+                            <input type="time" id="bookingTime" name="time" class="form-input" required aria-required="true">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="bookingGuests" class="form-label">Number of Guests</label>
+                        <input type="number" id="bookingGuests" name="guests" class="form-input" min="1" max="10" value="1" required aria-required="true">
+                    </div>
+                    <div class="form-group">
+                        <label for="bookingNotes" class="form-label">Special Requests (Optional)</label>
+                        <textarea id="bookingNotes" name="notes" class="form-textarea" rows="3" placeholder="Any special requests or dietary requirements..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i class="fas fa-check"></i> Confirm Booking
+                    </button>
+                </form>
+                <div class="booking-success" id="bookingSuccess" role="alert" aria-live="polite" hidden>
+                    <i class="fas fa-check-circle success-icon"></i>
+                    <h3>Booking Confirmed!</h3>
+                    <p>Your reservation has been received. We'll send you a confirmation shortly.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Promotions Page -->
+        <div id="page-promotions" class="page">
+            <div class="page-header">
+                <button class="back-button" data-back="dashboard" aria-label="Go back">
+                    <i class="fas fa-arrow-left"></i> Back
+                </button>
+                <div class="page-header-content">
+                    <h1 class="page-title">Promotions & Offers</h1>
+                    <p class="page-subtitle">Exclusive deals for our guests</p>
+                </div>
+            </div>
+            <div class="page-content">
+                <div class="promotions-container">
+                    <!-- Promotion Card 1: 30% Off Spa Treatments -->
+                    <article class="promotion-card" data-promo-id="spa-30-off">
+                        <div class="promotion-image-wrapper">
+                            <div class="promotion-bg-image" style="background-image: url('https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=800&h=600&fit=crop&q=90')"></div>
+                            <div class="promotion-overlay"></div>
+                            <div class="promotion-badges">
+                                <span class="promotion-badge badge-exclusive">Exclusive</span>
+                                <span class="promotion-badge badge-save">SAVE 30% OFF</span>
+                            </div>
+                        </div>
+                        <div class="promotion-content">
+                            <div class="promotion-header">
+                                <h3 class="promotion-title">30% Off Spa Treatments</h3>
+                                <i class="fas fa-gift promotion-icon"></i>
+                            </div>
+                            <p class="promotion-description">Indulge in our premium spa services and enjoy a relaxing massage, facial, or body treatment at a special rate.</p>
+                            <div class="promotion-footer">
+                                <div class="promotion-validity">
+                                    <i class="fas fa-clock"></i>
+                                    <span>Valid until Dec 31, 2025</span>
+                                </div>
+                                <button class="btn btn-primary promotion-claim-btn" data-promo-id="spa-30-off">
+                                    <i class="fas fa-tag"></i> Claim Offer
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Promotion Card 2: Complimentary Room Upgrade -->
+                    <article class="promotion-card" data-promo-id="room-upgrade">
+                        <div class="promotion-image-wrapper">
+                            <div class="promotion-bg-image" style="background-image: url('https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=800&h=600&fit=crop&q=90')"></div>
+                            <div class="promotion-overlay"></div>
+                            <div class="promotion-badges">
+                                <span class="promotion-badge badge-limited">Limited</span>
+                                <span class="promotion-badge badge-save">SAVE FREE UPGRADE</span>
+                            </div>
+                        </div>
+                        <div class="promotion-content">
+                            <div class="promotion-header">
+                                <h3 class="promotion-title">Complimentary Room Upgrade</h3>
+                                <i class="fas fa-gift promotion-icon"></i>
+                            </div>
+                            <p class="promotion-description">Extend your stay by 2 nights and receive a free room upgrade to the next category. Subject to availability.</p>
+                            <div class="promotion-footer">
+                                <div class="promotion-validity">
+                                    <i class="fas fa-clock"></i>
+                                    <span>Valid until Jan 15, 2026</span>
+                                </div>
+                                <button class="btn btn-primary promotion-claim-btn" data-promo-id="room-upgrade">
+                                    <i class="fas fa-tag"></i> Claim Offer
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Promotion Card 3: Dinner for Two Special -->
+                    <article class="promotion-card" data-promo-id="dinner-two">
+                        <div class="promotion-image-wrapper">
+                            <div class="promotion-bg-image" style="background-image: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&h=600&fit=crop&q=90')"></div>
+                            <div class="promotion-overlay"></div>
+                            <div class="promotion-badges">
+                                <span class="promotion-badge badge-save">SAVE $99</span>
+                            </div>
+                        </div>
+                        <div class="promotion-content">
+                            <div class="promotion-header">
+                                <h3 class="promotion-title">Dinner for Two Special</h3>
+                                <i class="fas fa-gift promotion-icon"></i>
+                            </div>
+                            <p class="promotion-description">Enjoy a romantic 3-course dinner for two at our signature restaurant with a complimentary bottle of wine.</p>
+                            <div class="promotion-footer">
+                                <div class="promotion-validity">
+                                    <i class="fas fa-clock"></i>
+                                    <span>Valid until Dec 31, 2025</span>
+                                </div>
+                                <button class="btn btn-primary promotion-claim-btn" data-promo-id="dinner-two">
+                                    <i class="fas fa-tag"></i> Claim Offer
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Promotion Card 4: Late Checkout Deal -->
+                    <article class="promotion-card" data-promo-id="late-checkout">
+                        <div class="promotion-image-wrapper">
+                            <div class="promotion-bg-image" style="background-image: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&h=600&fit=crop&q=90')"></div>
+                            <div class="promotion-overlay"></div>
+                            <div class="promotion-badges">
+                                <span class="promotion-badge badge-popular">Popular</span>
+                                <span class="promotion-badge badge-save">SAVE FREE</span>
+                            </div>
+                        </div>
+                        <div class="promotion-content">
+                            <div class="promotion-header">
+                                <h3 class="promotion-title">Late Checkout Deal</h3>
+                                <i class="fas fa-gift promotion-icon"></i>
+                            </div>
+                            <p class="promotion-description">Enjoy your last day to the fullest with late checkout until 4 PM at no extra charge.</p>
+                            <div class="promotion-footer">
+                                <div class="promotion-validity">
+                                    <i class="fas fa-clock"></i>
+                                    <span>Valid until Ongoing</span>
+                                </div>
+                                <button class="btn btn-primary promotion-claim-btn" data-promo-id="late-checkout">
+                                    <i class="fas fa-tag"></i> Claim Offer
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- More Offers Coming Soon Section -->
+                <div class="promotions-coming-soon">
+                    <div class="coming-soon-icon">
+                        <i class="fas fa-building"></i>
+                        <i class="fas fa-gift coming-soon-gift"></i>
+                    </div>
+                    <h3>More Offers Coming Soon</h3>
+                    <p>Check back regularly for new exclusive deals and promotions during your stay.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tours Page -->
+        <div id="page-tours" class="page">
+            <div class="page-header">
+                <button class="back-button" data-back="dashboard" aria-label="Go back">
+                    <i class="fas fa-arrow-left"></i> Back
+                </button>
+                <h1 class="page-title">Tours & Attractions</h1>
+            </div>
+            <div class="page-content">
+                <p class="page-description">Explore local experiences</p>
+                
+                <div class="view-toggle tours-view-toggle">
+                    <button class="view-btn active" data-view="grid" aria-label="Grid view" id="toursGridViewBtn">
+                        <i class="fas fa-th"></i>
+                    </button>
+                    <button class="view-btn" data-view="list" aria-label="List view" id="toursListViewBtn">
+                        <i class="fas fa-list"></i>
+                    </button>
+                </div>
+                
+                <div class="tours-grid-advanced" id="toursContainer" data-view="grid">
+                    <article class="tour-card-advanced" data-tour-id="city-highlights">
+                        <div class="tour-card-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=1200&h=600&fit=crop&q=90" alt="City Highlights Tour" class="tour-card-image">
+                            <div class="tour-card-overlay"></div>
+                            <h3 class="tour-card-title-overlay">City Highlights Tour</h3>
+                        </div>
+                        <div class="tour-card-content">
+                            <p class="tour-card-description">Explore the best attractions in the city with our guided tour. Visit historic landmarks, museums, and cultural sites.</p>
+                            <div class="tour-card-details">
+                                <div class="tour-detail-item">
+                                    <i class="fas fa-clock"></i>
+                                    <span>4 hours</span>
+                                </div>
+                                <div class="tour-detail-item">
+                                    <i class="fas fa-dollar-sign"></i>
+                                    <span>$65</span>
+                                </div>
+                                <div class="tour-detail-item">
+                                    <i class="fas fa-users"></i>
+                                    <span>Up to 15 people</span>
+                                </div>
+                            </div>
+                            <div class="tour-highlights">
+                                <span class="tour-highlight-tag">Historic downtown</span>
+                                <span class="tour-highlight-tag">City museum</span>
+                                <span class="tour-highlight-tag">Local market</span>
+                                <span class="tour-highlight-tag">Photo stops</span>
+                            </div>
+                            <button class="btn btn-primary tour-inquire-btn" data-tour="City Highlights Tour" data-tour-price="65" data-tour-duration="4 hours" data-tour-guests="15">
+                                <i class="fas fa-info-circle"></i> View Details & Inquire
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="tour-card-advanced" data-tour-id="beach-paradise">
+                        <div class="tour-card-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&h=600&fit=crop&q=90" alt="Beach Paradise Getaway" class="tour-card-image">
+                            <div class="tour-card-overlay"></div>
+                            <h3 class="tour-card-title-overlay">Beach Paradise Getaway</h3>
+                        </div>
+                        <div class="tour-card-content">
+                            <p class="tour-card-description">Relax on pristine beaches with crystal-clear waters. Includes beach activities, lunch, and refreshments.</p>
+                            <div class="tour-card-details">
+                                <div class="tour-detail-item">
+                                    <i class="fas fa-clock"></i>
+                                    <span>6 hours</span>
+                                </div>
+                                <div class="tour-detail-item">
+                                    <i class="fas fa-dollar-sign"></i>
+                                    <span>$89</span>
+                                </div>
+                                <div class="tour-detail-item">
+                                    <i class="fas fa-users"></i>
+                                    <span>Up to 12 people</span>
+                                </div>
+                            </div>
+                            <div class="tour-highlights">
+                                <span class="tour-highlight-tag">Beach access</span>
+                                <span class="tour-highlight-tag">Water sports</span>
+                                <span class="tour-highlight-tag">BBQ lunch</span>
+                                <span class="tour-highlight-tag">Snorkeling gear</span>
+                            </div>
+                            <button class="btn btn-primary tour-inquire-btn" data-tour="Beach Paradise Getaway" data-tour-price="89" data-tour-duration="6 hours" data-tour-guests="12">
+                                <i class="fas fa-info-circle"></i> View Details & Inquire
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="tour-card-advanced" data-tour-id="mountain-adventure">
+                        <div class="tour-card-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&h=600&fit=crop&q=90" alt="Mountain Adventure" class="tour-card-image">
+                            <div class="tour-card-overlay"></div>
+                            <h3 class="tour-card-title-overlay">Mountain Adventure</h3>
+                        </div>
+                        <div class="tour-card-content">
+                            <p class="tour-card-description">Experience breathtaking mountain views with guided hiking. Perfect for nature lovers and adventure seekers.</p>
+                            <div class="tour-card-details">
+                                <div class="tour-detail-item">
+                                    <i class="fas fa-clock"></i>
+                                    <span>8 hours</span>
+                                </div>
+                                <div class="tour-detail-item">
+                                    <i class="fas fa-dollar-sign"></i>
+                                    <span>$95</span>
+                                </div>
+                                <div class="tour-detail-item">
+                                    <i class="fas fa-users"></i>
+                                    <span>Up to 10 people</span>
+                                </div>
+                            </div>
+                            <div class="tour-highlights">
+                                <span class="tour-highlight-tag">Guided hiking</span>
+                                <span class="tour-highlight-tag">Scenic viewpoints</span>
+                                <span class="tour-highlight-tag">Picnic lunch</span>
+                                <span class="tour-highlight-tag">Wildlife spotting</span>
+                            </div>
+                            <button class="btn btn-primary tour-inquire-btn" data-tour="Mountain Adventure" data-tour-price="95" data-tour-duration="8 hours" data-tour-guests="10">
+                                <i class="fas fa-info-circle"></i> View Details & Inquire
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="tour-card-advanced" data-tour-id="cultural-food">
+                        <div class="tour-card-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200&h=600&fit=crop&q=90" alt="Cultural & Food Tour" class="tour-card-image">
+                            <div class="tour-card-overlay"></div>
+                            <h3 class="tour-card-title-overlay">Cultural & Food Tour</h3>
+                        </div>
+                        <div class="tour-card-content">
+                            <p class="tour-card-description">Discover local cuisine and culture. Visit authentic restaurants, street food vendors, and cultural sites.</p>
+                            <div class="tour-card-details">
+                                <div class="tour-detail-item">
+                                    <i class="fas fa-clock"></i>
+                                    <span>5 hours</span>
+                                </div>
+                                <div class="tour-detail-item">
+                                    <i class="fas fa-dollar-sign"></i>
+                                    <span>$75</span>
+                                </div>
+                                <div class="tour-detail-item">
+                                    <i class="fas fa-users"></i>
+                                    <span>Up to 8 people</span>
+                                </div>
+                            </div>
+                            <div class="tour-highlights">
+                                <span class="tour-highlight-tag">Food tastings</span>
+                                <span class="tour-highlight-tag">Local markets</span>
+                                <span class="tour-highlight-tag">Cooking demo</span>
+                                <span class="tour-highlight-tag">Cultural stories</span>
+                            </div>
+                            <button class="btn btn-primary tour-inquire-btn" data-tour="Cultural & Food Tour" data-tour-price="75" data-tour-duration="5 hours" data-tour-guests="8">
+                                <i class="fas fa-info-circle"></i> View Details & Inquire
+                            </button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feedback Page -->
+        <div id="page-feedback" class="page">
+            <div class="page-header">
+                <button class="back-button" data-back="dashboard" aria-label="Go back">
+                    <i class="fas fa-arrow-left"></i> Back
+                </button>
+                <h1 class="page-title">Feedback & Special Requests</h1>
+            </div>
+            <div class="page-content">
+                <p class="page-description">Your opinion matters. Help us improve your experience.</p>
+                
+                <form class="feedback-form" id="feedbackForm" aria-label="Feedback form">
+                    <div class="form-group">
+                        <label for="feedbackCategory" class="form-label">Category</label>
+                        <select id="feedbackCategory" name="category" class="form-select" required aria-required="true">
+                            <option value="">Select a category</option>
+                            <option value="service">Service Quality</option>
+                            <option value="facilities">Facilities</option>
+                            <option value="dining">Dining Experience</option>
+                            <option value="room">Room & Accommodation</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Rating</label>
+                        <div class="rating-container" role="radiogroup" aria-label="Rating">
+                            <input type="radio" id="rating5" name="rating" value="5" class="rating-input" required aria-required="true">
+                            <label for="rating5" class="rating-star" aria-label="5 stars">★</label>
+                            <input type="radio" id="rating4" name="rating" value="4" class="rating-input">
+                            <label for="rating4" class="rating-star" aria-label="4 stars">★</label>
+                            <input type="radio" id="rating3" name="rating" value="3" class="rating-input">
+                            <label for="rating3" class="rating-star" aria-label="3 stars">★</label>
+                            <input type="radio" id="rating2" name="rating" value="2" class="rating-input">
+                            <label for="rating2" class="rating-star" aria-label="2 stars">★</label>
+                            <input type="radio" id="rating1" name="rating" value="1" class="rating-input">
+                            <label for="rating1" class="rating-star" aria-label="1 star">★</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="feedbackMessage" class="form-label">Your Feedback</label>
+                        <textarea id="feedbackMessage" name="message" class="form-textarea" rows="6" placeholder="Please share your thoughts, suggestions, or special requests..." required aria-required="true"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Submit Feedback</button>
+                </form>
+
+                <div class="success-message" id="feedbackSuccess" role="alert" aria-live="polite" hidden>
+                    <i class="fas fa-check-circle success-icon"></i>
+                    <p>Thank you for your feedback! We appreciate your input and will use it to improve our services.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Emergency Page -->
+        <div id="page-emergency" class="page">
+            <div class="page-header">
+                <button class="back-button" data-back="dashboard" aria-label="Go back">
+                    <i class="fas fa-arrow-left"></i> Back
+                </button>
+                <h1 class="page-title">Emergency & Help</h1>
+            </div>
+            <div class="page-content">
+                <p class="page-description">We're here 24/7</p>
+                
+                <!-- Emergency Warning Banner -->
+                <div class="emergency-warning-banner">
+                    <div class="emergency-warning-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <p class="emergency-warning-text">For life-threatening situations, dial <strong>911</strong> directly or use the emergency buttons below for immediate hotel assistance.</p>
+                </div>
+
+                <!-- Emergency Services Section -->
+                <section class="emergency-services-section">
+                    <h2 class="section-title">Emergency Services</h2>
+                    <div class="emergency-services-grid">
+                        <button class="emergency-service-btn emergency-medical" data-emergency-type="medical">
+                            <div class="emergency-service-icon">
+                                <i class="fas fa-heartbeat"></i>
+                            </div>
+                            <div class="emergency-service-content">
+                                <h3 class="emergency-service-title">Medical Emergency</h3>
+                                <p class="emergency-service-desc">Immediate medical assistance</p>
+                            </div>
+                        </button>
+
+                        <button class="emergency-service-btn emergency-security" data-emergency-type="security">
+                            <div class="emergency-service-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div class="emergency-service-content">
+                                <h3 class="emergency-service-title">Security</h3>
+                                <p class="emergency-service-desc">Security or safety concerns</p>
+                            </div>
+                        </button>
+
+                        <button class="emergency-service-btn emergency-fire" data-emergency-type="fire">
+                            <div class="emergency-service-icon">
+                                <i class="fas fa-fire"></i>
+                            </div>
+                            <div class="emergency-service-content">
+                                <h3 class="emergency-service-title">Fire Safety</h3>
+                                <p class="emergency-service-desc">Fire or smoke detected</p>
+                            </div>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Call Now Section -->
+                <section class="call-now-section">
+                    <div class="call-now-banner">
+                        <p class="call-now-text">Available 24/7 for any assistance</p>
+                    </div>
+                    <a href="tel:0" class="btn btn-call-now">
+                        <i class="fas fa-phone"></i>
+                        <span>Call Now - Ext. 0</span>
+                    </a>
+                </section>
+
+                <!-- Quick Help Section -->
+                <section class="quick-help-section">
+                    <h2 class="section-title">Quick Help</h2>
+                    <div class="quick-help-grid">
+                        <div class="quick-help-card">
+                            <div class="quick-help-icon-wrapper">
+                                <i class="fas fa-phone quick-help-icon"></i>
+                            </div>
+                            <div class="quick-help-content">
+                                <h3 class="quick-help-card-title">Front Desk</h3>
+                                <p class="quick-help-card-desc">General inquiries</p>
+                                <p class="quick-help-card-ext">Ext. 0</p>
+                            </div>
+                        </div>
+
+                        <div class="quick-help-card">
+                            <div class="quick-help-icon-wrapper">
+                                <i class="fas fa-phone quick-help-icon"></i>
+                            </div>
+                            <div class="quick-help-content">
+                                <h3 class="quick-help-card-title">Maintenance</h3>
+                                <p class="quick-help-card-desc">Room repairs</p>
+                                <p class="quick-help-card-ext">Ext. 101</p>
+                            </div>
+                        </div>
+
+                        <div class="quick-help-card">
+                            <div class="quick-help-icon-wrapper">
+                                <i class="fas fa-phone quick-help-icon"></i>
+                            </div>
+                            <div class="quick-help-content">
+                                <h3 class="quick-help-card-title">Concierge</h3>
+                                <p class="quick-help-card-desc">Tour & booking</p>
+                                <p class="quick-help-card-ext">Ext. 102</p>
+                            </div>
+                        </div>
+
+                        <div class="quick-help-card">
+                            <div class="quick-help-icon-wrapper">
+                                <i class="fas fa-phone quick-help-icon"></i>
+                            </div>
+                            <div class="quick-help-content">
+                                <h3 class="quick-help-card-title">Room Service</h3>
+                                <p class="quick-help-card-desc">Food & beverage</p>
+                                <p class="quick-help-card-ext">Ext. 103</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Safety Information Section -->
+                <section class="safety-information-section">
+                    <h2 class="section-title">Safety Information</h2>
+                    <ul class="safety-info-list">
+                        <li class="safety-info-item">
+                            <i class="fas fa-check-circle safety-info-icon"></i>
+                            <span>Emergency exits are located at the end of each hallway</span>
+                        </li>
+                        <li class="safety-info-item">
+                            <i class="fas fa-check-circle safety-info-icon"></i>
+                            <span>Fire extinguishers are available on every floor</span>
+                        </li>
+                        <li class="safety-info-item">
+                            <i class="fas fa-check-circle safety-info-icon"></i>
+                            <span>Assembly point: Main parking lot in front of hotel</span>
+                        </li>
+                        <li class="safety-info-item">
+                            <i class="fas fa-check-circle safety-info-icon"></i>
+                            <span>First aid kit available at front desk</span>
+                        </li>
+                    </ul>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Bottom navigation">
+        <button class="bottom-nav-item active" data-page="dashboard" aria-label="Home">
+            <div class="nav-indicator nav-indicator-purple"></div>
+            <i class="fas fa-home nav-icon"></i>
+            <span class="nav-label">Home</span>
+        </button>
+        <button class="bottom-nav-item" data-page="room-service" aria-label="Services">
+            <i class="fas fa-utensils nav-icon"></i>
+            <span class="nav-label">Services</span>
+        </button>
+        <button class="bottom-nav-item" data-page="user-dashboard" aria-label="Dashboard">
+            <i class="fas fa-chart-line nav-icon"></i>
+            <span class="nav-label">Dashboard</span>
+        </button>
+        <button class="bottom-nav-item chat-trigger" id="chatTriggerNav" aria-label="Chat">
+            <div class="nav-indicator nav-indicator-green"></div>
+            <i class="fas fa-comments nav-icon"></i>
+            <span class="nav-label">Chat</span>
+        </button>
+        <button class="bottom-nav-item" data-page="emergency" aria-label="Help">
+            <i class="fas fa-question-circle nav-icon"></i>
+            <span class="nav-label">Help</span>
+        </button>
+    </nav>
+
+    <!-- Tour Inquiry Modal -->
+    <div class="modal-overlay" id="tourModal" role="dialog" aria-labelledby="modalTitle" aria-modal="true" hidden>
+        <div class="tour-inquiry-modal">
+            <button class="modal-close" aria-label="Close modal" id="modalClose">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="tour-inquiry-header">
+                <div class="tour-inquiry-icon-wrapper">
+                    <i class="fas fa-map-marked-alt"></i>
+                </div>
+                <h2 id="modalTitle" class="tour-inquiry-title">Tour Inquiry</h2>
+                <p class="tour-inquiry-subtitle" id="tourInquirySubtitle">Mountain Adventure</p>
+            </div>
+            <form class="tour-inquiry-form-advanced" id="tourInquiryForm" aria-label="Tour inquiry form">
+                <input type="hidden" id="tourName" name="tourName">
+                <input type="hidden" id="tourPrice" name="tourPrice">
+                <input type="hidden" id="tourDuration" name="tourDuration">
+                <input type="hidden" id="tourMaxGuests" name="tourMaxGuests">
+                
+                <div class="form-group">
+                    <label for="inquiryName" class="form-label">Your name</label>
+                    <input type="text" id="inquiryName" name="name" class="form-input" placeholder="Enter your full name" required aria-required="true">
+                </div>
+                <div class="form-group">
+                    <label for="inquiryPhone" class="form-label">Phone Number</label>
+                    <input type="tel" id="inquiryPhone" name="phone" class="form-input" placeholder="305" required aria-required="true">
+                </div>
+                <div class="form-group">
+                    <label for="inquiryDate" class="form-label">Preferred Date</label>
+                    <input type="date" id="inquiryDate" name="date" class="form-input" required aria-required="true">
+                </div>
+                <div class="form-group">
+                    <label for="inquiryGuests" class="form-label">Number of Guests</label>
+                    <input type="number" id="inquiryGuests" name="guests" class="form-input" min="1" value="2" required aria-required="true">
+                </div>
+                <div class="form-group">
+                    <label for="inquiryMessage" class="form-label">Any special requests?</label>
+                    <textarea id="inquiryMessage" name="message" class="form-textarea" rows="3" placeholder="Tell us about any special requirements or preferences..."></textarea>
+                </div>
+                <div class="tour-inquiry-price-section">
+                    <div class="price-info">
+                        <span class="price-label">Estimated Price</span>
+                        <span class="price-amount" id="estimatedPrice">$95 per person</span>
+                    </div>
+                    <p class="price-note">Final price may vary based on group size</p>
+                </div>
+                <div class="tour-inquiry-actions">
+                    <button type="button" class="btn btn-secondary" id="tourInquiryCancel">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Submit Inquiry</button>
+                </div>
+            </form>
+            <div class="tour-inquiry-success" id="tourInquirySuccess" role="alert" aria-live="polite" hidden>
+                <div class="success-icon-wrapper">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h3>Inquiry Submitted!</h3>
+                <p>Thank you! We've received your inquiry and will contact you shortly to confirm your tour booking.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Emergency Submission Modal -->
+    <div class="modal-overlay" id="emergencyModal" role="dialog" aria-labelledby="emergencyModalTitle" aria-modal="true" hidden>
+        <div class="emergency-submission-modal">
+            <button class="modal-close" aria-label="Close modal" id="emergencyModalClose">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="emergency-modal-header">
+                <div class="emergency-modal-icon-wrapper" id="emergencyModalIcon">
+                    <i class="fas fa-heartbeat"></i>
+                </div>
+                <h2 id="emergencyModalTitle" class="emergency-modal-title">Medical Emergency</h2>
+                <p class="emergency-modal-subtitle">Please provide details for immediate assistance</p>
+            </div>
+            <form class="emergency-submission-form" id="emergencySubmissionForm" aria-label="Emergency submission form">
+                <input type="hidden" id="emergencyType" name="emergencyType">
+                <div class="form-group">
+                    <label for="emergencyName" class="form-label">Your Name</label>
+                    <input type="text" id="emergencyName" name="name" class="form-input" placeholder="Enter your name" required aria-required="true">
+                </div>
+                <div class="form-group">
+                    <label for="emergencyRoom" class="form-label">Room Number</label>
+                    <input type="text" id="emergencyRoom" name="room" class="form-input" placeholder="Enter room number" required aria-required="true">
+                </div>
+                <div class="form-group">
+                    <label for="emergencyPhone" class="form-label">Phone Number</label>
+                    <input type="tel" id="emergencyPhone" name="phone" class="form-input" placeholder="Enter phone number" required aria-required="true">
+                </div>
+                <div class="form-group">
+                    <label for="emergencyDetails" class="form-label">Emergency Details</label>
+                    <textarea id="emergencyDetails" name="details" class="form-textarea" rows="4" placeholder="Describe the emergency situation..." required aria-required="true"></textarea>
+                </div>
+                <div class="emergency-form-actions">
+                    <button type="button" class="btn btn-secondary" id="emergencyFormCancel">Cancel</button>
+                    <button type="submit" class="btn btn-primary emergency-submit-btn">
+                        <i class="fas fa-paper-plane"></i> Submit Request
+                    </button>
+                </div>
+            </form>
+            <div class="emergency-submission-success" id="emergencySubmissionSuccess" role="alert" aria-live="polite" hidden>
+                <div class="success-icon-wrapper">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h3>Emergency Request Submitted</h3>
+                <p>Your emergency request has been received. Our team will respond immediately. If this is a life-threatening emergency, please dial <strong>911</strong>.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Live Chat Widget -->
+    <div class="chat-widget" id="chatWidget" hidden>
+        <div class="chat-header">
+            <h3 class="chat-title">Live Chat</h3>
+            <button class="chat-close" aria-label="Close chat" id="chatClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="chat-messages" id="chatMessages" role="log" aria-live="polite">
+            <div class="chat-message bot-message">
+                <p>Hello! I'm your digital concierge. How can I assist you today?</p>
+            </div>
+        </div>
+        <form class="chat-input-form" id="chatForm" aria-label="Chat message form">
+            <input type="text" id="chatInput" class="chat-input" placeholder="Type your message..." aria-label="Type your message" required>
+            <button type="submit" class="chat-send" aria-label="Send message">Send</button>
+        </form>
+    </div>
+
+
+    <script src="js/script.js"></script>
+</body>
+</html>
